@@ -28,6 +28,33 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 <section class="section"><h2>Try a tiny AI demo</h2><p class="muted">This is a local demo only; it does not connect to an AI service yet.</p><div class="demo"><input id="idea" placeholder="Write a product or content idea"><button class="btn" id="make">Generate idea</button></div><div class="result" id="result">Your demo result will appear here.</div></section>
 </main>
 <footer class="foot">© 2026 HUVIQUE · Early concept by Mohit Kumar.<br>This page is a prototype. No live shopping, delivery or AI service is currently offered. No trademark registration is claimed.</footer>
+  
+<section style="max-width:650px;margin:30px auto;padding:20px;background:#111827;color:white;border-radius:16px;">
+  <h2>HUVIQUE AI Assistant</h2>
+  <p>Ask anything · Hindi & English</p>
+  <div id="chatbox" style="height:220px;overflow:auto;background:#1f2937;padding:12px;border-radius:10px;margin:12px 0;">
+    <p>HUVIQUE: Namaste! How can I help you?</p>
+  </div>
+  <input id="chatinput" placeholder="Type your message..." style="width:65%;padding:12px;border-radius:8px;">
+  <button id="chatsend" style="padding:12px;background:#7c3aed;color:white;border:0;border-radius:8px;">Send</button>
+</section>
+<script>
+document.getElementById('chatsend').addEventListener('click',()=>{
+ const input=document.getElementById('chatinput');
+ const box=document.getElementById('chatbox');
+ const msg=input.value.trim();
+ if(!msg)return;
+ const p=document.createElement('p');
+ p.textContent='You: '+msg;
+ box.appendChild(p);
+ const reply=document.createElement('p');
+ reply.textContent='HUVIQUE: This is a demo. Real AI connection will be added later.';
+ box.appendChild(reply);
+ input.value='';
+ box.scrollTop=box.scrollHeight;
+});
+</script>
+
 </div>
 <script>
 document.getElementById('make').addEventListener('click',()=>{const v=document.getElementById('idea').value.trim();document.getElementById('result').textContent=v?`Content idea: Introduce ${v} with a clear benefit, a short demo and a simple call to action.`:'Please enter an idea first.'});
