@@ -1,0 +1,16 @@
+{
+  "name": "HUVIQUE",
+  "short_name": "HUVIQUE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d1b",
+  "theme_color": "#080d1b",
+  "icons": [
+    {
+      "src": "huvique-logo-concept.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
