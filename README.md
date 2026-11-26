@@ -1,0 +1,2 @@
+# HUVIQUE
+HUVIQUE AI Platform
