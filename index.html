@@ -1,91 +1,104 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f9ff">
+<meta name="description" content="HUVIQUE — AI tools, business solutions and digital products.">
 <title>HUVIQUE — Smart Life. Smart Choice.</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d1b;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26314a}
-.logo{font-size:27px;font-weight:bold;color:#a78bfa}
-nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:14px}
-.hero{text-align:center;padding:65px 18px 35px}
-.hero h1{font-size:42px;margin:10px}
-.hero h1 span{color:#a78bfa}
-.hero p{color:#b8c1d6;line-height:1.7}
-.btn{background:#8057ed;color:white;padding:13px 22px;border:0;border-radius:9px;cursor:pointer;font-weight:bold}
-section{padding:30px 6%}
-h2{text-align:center}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.tool{background:#131d32;border:1px solid #293754;border-radius:14px;padding:22px 12px;text-align:center;cursor:pointer}
-.tool:hover{border-color:#a78bfa;transform:translateY(-3px)}
-.tool .emoji{font-size:30px}
-.tool h3{font-size:16px}
-.tool p{font-size:12px;color:#aab4ca}
-.panel{max-width:650px;margin:20px auto;background:#131d32;border:1px solid #293754;padding:22px;border-radius:15px}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#080d1b;color:white;border:1px solid #34415e;border-radius:8px}
-#result{white-space:pre-wrap;color:#d7cdfd;line-height:1.6}
-footer{text-align:center;padding:30px;color:#8491aa;border-top:1px solid #293754}
+:root{--ink:#17213b;--muted:#68748e;--blue:#356df3;--purple:#7957e8;--line:#e7ebf4;--soft:#f5f7ff;--white:#fff;--green:#16865b;--shadow:0 12px 35px rgba(34,58,110,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,#f8faff 0%,#fff 55%,#f8faff 100%)}button,input,textarea{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:23px;letter-spacing:.5px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;box-shadow:0 7px 18px #426df344}.logo svg{width:25px;height:25px}.navlinks{display:flex;gap:23px;color:#58647e;font-size:14px;font-weight:600}.navlinks a:hover{color:var(--blue)}.navright{display:flex;gap:9px;align-items:center}.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:700;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-1px)}.primary{background:linear-gradient(100deg,var(--blue),var(--purple));color:white;box-shadow:0 8px 18px #4d6fe633}.secondary{background:#eef2ff;color:#345bd2}.mobilemenu{display:none}
+.hero{padding:66px 0 42px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:45px}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border-radius:99px;background:#edf2ff;color:#385fd0;font-size:12px;font-weight:800;letter-spacing:.4px}.dot{width:7px;height:7px;background:#24b47e;border-radius:50%}h1{font-size:clamp(38px,5.5vw,62px);line-height:1.06;letter-spacing:-2.4px;margin:20px 0 17px}h1 span{background:linear-gradient(100deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:17px;line-height:1.7;color:var(--muted);max-width:570px}.heroactions{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 18px}.trust{font-size:12px;color:#7c879c}.hero-card{background:white;border:1px solid var(--line);border-radius:25px;padding:22px;box-shadow:var(--shadow);position:relative}.cardtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.live{font-size:11px;color:var(--green);font-weight:800;background:#eaf8f1;padding:6px 9px;border-radius:20px}.chatpreview{background:#f7f8fd;border:1px solid #edf0f7;border-radius:17px;padding:15px}.bubble{max-width:88%;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.5;margin:8px 0}.bubble.ai{background:white;border:1px solid var(--line);color:#526079}.bubble.user{background:#eaf0ff;color:#3457bd;margin-left:auto}.fakeinput{margin-top:13px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;color:#9aa4b6;font-size:12px;display:flex;justify-content:space-between;align-items:center}.sendcircle{background:var(--blue);color:white;border-radius:9px;padding:6px 9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 60px}.stat{padding:17px;border:1px solid var(--line);border-radius:15px;background:#fff;text-align:center}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+section{padding:35px 0 55px}.sectionhead{text-align:center;margin:0 auto 27px;max-width:650px}.kicker{color:var(--blue);font-size:12px;font-weight:850;letter-spacing:1.3px;text-transform:uppercase}.sectionhead h2{font-size:clamp(27px,4vw,38px);margin:9px 0}.sectionhead p{color:var(--muted);line-height:1.6;margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.tile{background:white;border:1px solid var(--line);border-radius:18px;padding:19px;min-height:160px;transition:.2s;box-shadow:0 5px 18px #263c6a08}.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cbd7ff}.tileicon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:#eef2ff;font-size:21px;margin-bottom:14px}.tile h3{font-size:15px;margin:0 0 7px}.tile p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.panel{background:white;border:1px solid var(--line);border-radius:21px;padding:24px;box-shadow:var(--shadow)}.panel h3{margin:0 0 8px;font-size:21px}.panel p{color:var(--muted);font-size:14px;line-height:1.6}.chatbox{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fbfcff}.chatlog{height:230px;overflow:auto;padding:14px}.msg{font-size:13px;line-height:1.55;padding:10px 12px;border-radius:12px;margin:8px 0;max-width:92%;white-space:pre-wrap}.msg.bot{background:#fff;border:1px solid var(--line)}.msg.me{background:#eaf0ff;color:#294fae;margin-left:auto}.chatcontrols{border-top:1px solid var(--line);padding:10px;display:flex;gap:8px}.chatcontrols input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}.chatcontrols input:focus{border-color:#9aafff}.smallnote{font-size:11px!important;color:#8993a6!important;margin-top:9px}
+.toolrows{display:grid;gap:10px}.toolrow{display:flex;gap:12px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:13px}.toolrow .tileicon{margin:0;width:39px;height:39px;flex:none}.toolrow b{font-size:13px}.toolrow small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.pricecard{background:#fff;border:1px solid var(--line);border-radius:19px;padding:22px}.pricecard.popular{border:2px solid #718cf5;box-shadow:var(--shadow)}.pricecard h3{margin:0 0 7px}.price{font-size:29px;font-weight:850;margin:15px 0 3px}.price small{font-size:12px;color:var(--muted);font-weight:500}.pricecard p,.pricecard li{color:var(--muted);font-size:13px;line-height:1.7}.pricecard ul{padding-left:18px;min-height:100px}.pricecard .btn{width:100%}
+.cta{background:linear-gradient(115deg,#315fe0,#7955dd);color:white;border-radius:23px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.cta p{color:#e3e9ff;margin-bottom:0}.cta .btn{background:white;color:#365bd0}
+footer{border-top:1px solid var(--line);padding:28px 0 35px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.notice{padding:12px 14px;background:#fff8e8;border:1px solid #f4e3b8;border-radius:12px;color:#82601d;font-size:12px;line-height:1.5}
+@media(max-width:850px){.navlinks{display:none}.mobilemenu{display:inline-flex}.hero{grid-template-columns:1fr;padding-top:43px;gap:25px}.hero-card{max-width:570px}.grid{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr}.pricing{grid-template-columns:1fr}.stats{margin-bottom:35px}}
+@media(max-width:480px){.nav{height:65px}.brand{font-size:20px}.navright .secondary{display:none}.hero{padding-top:32px}h1{letter-spacing:-1.5px}.grid{gap:10px}.tile{padding:15px;min-height:150px}.stats{gap:7px}.stat{padding:13px 5px}.stat b{font-size:17px}.stat span{font-size:10px}.cta{display:block}.cta .btn{margin-top:16px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">HUVIQUE</div>
-<nav><a href="#home">Home</a><a href="#tools">AI Tools</a><a href="#about">About</a></nav>
-</header>
-<div class="hero" id="home">
-<h1>Welcome to <span>HUVIQUE</span></h1>
-<h2>Smart Life. Smart Choice.</h2>
-<p>Your all-in-one destination for AI tools, business ideas<br>and smarter digital solutions.</p>
-<a href="#tools"><button class="btn">Explore AI Tools →</button></a>
+<header><div class="wrap nav">
+<a class="brand" href="#home" aria-label="HUVIQUE home">
+<span class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 7v18M25 7v18M7 16h18M16 7v18" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="16" cy="16" r="3.2" fill="white"/></svg></span>HUVIQUE
+</a>
+<nav class="navlinks"><a href="#explore">Explore</a><a href="#ai">AI Chat</a><a href="#business">Business</a><a href="#plans">Plans</a></nav>
+<div class="navright"><a class="btn secondary" href="#explore">Explore tools</a><a class="btn primary" href="#ai">Try AI Chat</a><button class="btn secondary mobilemenu" onclick="document.getElementById('explore').scrollIntoView()">Menu</button></div>
+</div></header>
+<main id="home">
+<div class="wrap hero">
+<div><span class="eyebrow"><i class="dot"></i> YOUR SMART DIGITAL COMPANION</span>
+<h1>One platform.<br><span>Endless possibilities.</span></h1>
+<p class="lead">AI assistance, business tools and digital solutions — all in one simple place. Explore smarter ways to create, learn and grow with HUVIQUE.</p>
+<div class="heroactions"><a class="btn primary" href="#ai">Start chatting with AI →</a><a class="btn secondary" href="#explore">Explore platform</a></div>
+<div class="trust">Built for creators, learners, entrepreneurs and everyday problem-solvers.</div></div>
+<div class="hero-card"><div class="cardtop"><div class="brand" style="font-size:16px"><span class="logo" style="width:30px;height:30px;border-radius:10px"><svg viewBox="0 0 32 32" fill="none"><path d="M7 7v18M25 7v18M7 16h18M16 7v18" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></span>HUVIQUE AI</div><span class="live">● AI ASSISTANT</span></div>
+<div class="chatpreview"><div class="bubble ai">Hello! I'm HUVIQUE AI. I can help with ideas, learning, writing and business questions.</div><div class="bubble user">Help me grow my small online business.</div><div class="bubble ai">Let's start with your product, ideal customers and a simple plan to reach them.</div><div class="fakeinput">Ask HUVIQUE anything... <span class="sendcircle">➤</span></div></div></div>
 </div>
-<section id="tools">
-<h2>Explore Our AI Tools</h2>
-<div class="tools">
-<div class="tool" onclick="openTool('Chat AI')"><div class="emoji">🤖</div><h3>Chat AI</h3><p>Ask anything</p></div>
-<div class="tool" onclick="openTool('Business AI')"><div class="emoji">💡</div><h3>Business AI</h3><p>Business ideas</p></div>
-<div class="tool" onclick="openTool('Content AI')"><div class="emoji">✍️</div><h3>Content AI</h3><p>Create content</p></div>
-<div class="tool" onclick="openTool('Seller AI')"><div class="emoji">🛍️</div><h3>Seller AI</h3><p>Product descriptions</p></div>
-<div class="tool" onclick="openTool('Resume AI')"><div class="emoji">📄</div><h3>Resume AI</h3><p>Career assistance</p></div>
-<div class="tool" onclick="openTool('Translate AI')"><div class="emoji">🌐</div><h3>Translate AI</h3><p>Language support</p></div>
-</div>
+<div class="wrap stats"><div class="stat"><b>AI-powered</b><span>Smart assistance</span></div><div class="stat"><b>All-in-one</b><span>Tools in one place</span></div><div class="stat"><b>Made to grow</b><span>For ideas and business</span></div></div>
+<section id="explore" class="wrap"><div class="sectionhead"><span class="kicker">Explore HUVIQUE</span><h2>Everything you need, in one place</h2><p>Choose a category and discover useful tools for your everyday work.</p></div>
+<div class="grid">
+<a class="tile" href="#ai"><div class="tileicon">💬</div><h3>HUVIQUE AI Chat</h3><p>Ask questions, brainstorm ideas and get help with everyday tasks.</p></a>
+<a class="tile" href="#business"><div class="tileicon">💳</div><h3>Finance & Banking</h3><p>Budget planning, expense tracking and financial learning tools.</p></a>
+<a class="tile" href="#business"><div class="tileicon">📈</div><h3>Stock Market</h3><p>Learn market basics, understand risk and explore investing concepts.</p></a>
+<a class="tile" href="#business"><div class="tileicon">🛍️</div><h3>Business & E-commerce</h3><p>Product ideas, store planning, marketing and seller support.</p></a>
+<a class="tile" href="#business"><div class="tileicon">✨</div><h3>Creator AI</h3><p>Social captions, content ideas, scripts and creative planning.</p></a>
+<a class="tile" href="#business"><div class="tileicon">💻</div><h3>Computer & Technology</h3><p>Computer help, software guidance and digital productivity.</p></a>
+<a class="tile" href="#business"><div class="tileicon">🎓</div><h3>Education & Learning</h3><p>Study support, explanations, practice and learning plans.</p></a>
+<a class="tile" href="#business"><div class="tileicon">🧩</div><h3>Daily Life AI Tools</h3><p>Writing, translation, planning and useful everyday helpers.</p></a>
+</div></section>
+<section id="ai" class="wrap"><div class="sectionhead"><span class="kicker">Meet your assistant</span><h2>Chat with HUVIQUE AI</h2><p>Type in Hindi or English. The secure AI connection will be activated after the server setup.</p></div>
+<div class="feature"><div class="panel"><h3>Ask. Create. Understand.</h3><p>Use the chat for explanations, business ideas, content drafts, study help and problem-solving.</p><div class="notice" id="connectionNotice">AI connection is not configured yet. First publish this page, then connect the secure Cloudflare Worker. Never paste an API key into this page.</div><p class="smallnote">This interface is ready. Real AI replies require the backend endpoint to be configured.</p></div>
+<div class="panel"><div class="chatbox"><div class="chatlog" id="chatlog" aria-live="polite"><div class="msg bot">Namaste! I'm HUVIQUE AI. Ask me anything in Hindi or English. (AI connection setup is the next step.)</div></div><form class="chatcontrols" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Type your message..." aria-label="Your message"><button class="btn primary" type="submit">Send</button></form></div><p class="smallnote">Do not enter passwords, bank PINs, OTPs or other sensitive information.</p></div></div></section>
+<section id="business" class="wrap"><div class="sectionhead"><span class="kicker">Work smarter</span><h2>Tools for your next big idea</h2><p>Start with practical tools and expand as HUVIQUE grows.</p></div>
+<div class="feature"><div class="panel"><h3>For creators and sellers</h3><p>Plan content, write product descriptions, create marketing ideas and organize your online business workflow.</p><div class="toolrows"><div class="toolrow"><div class="tileicon">✍️</div><div><b>Content & Caption Writer</b><small>Draft posts and product descriptions</small></div></div><div class="toolrow"><div class="tileicon">🧠</div><div><b>Business Idea Planner</b><small>Turn an idea into practical next steps</small></div></div><div class="toolrow"><div class="tileicon">🌐</div><div><b>Language & Translation</b><small>Communicate with more customers</small></div></div></div></div>
+<div class="panel"><h3>Learn and make informed decisions</h3><p>Build your knowledge with explainers and planning tools. Finance and stock-market content is educational, not personalized investment advice.</p><div class="toolrows"><div class="toolrow"><div class="tileicon">📊</div><div><b>Budget Planner</b><small>Organize income and expenses</small></div></div><div class="toolrow"><div class="tileicon">📚</div><div><b>Study Companion</b><small>Break topics into simple lessons</small></div></div><div class="toolrow"><div class="tileicon">🖥️</div><div><b>Tech Helper</b><small>Understand tools and troubleshoot basics</small></div></div></div></div></div></section>
+<section id="plans" class="wrap"><div class="sectionhead"><span class="kicker">Simple ways to grow</span><h2>HUVIQUE plans</h2><p>Start free. Premium services can be introduced when the features and payments are ready.</p></div>
+<div class="pricing"><div class="pricecard"><h3>Free</h3><p>Explore the platform</p><div class="price">₹0 <small>/ start</small></div><ul><li>Basic website tools</li><li>Explore learning resources</li><li>Limited AI access when enabled</li></ul><a class="btn secondary" href="#ai">Get started</a></div>
+<div class="pricecard popular"><span class="eyebrow">FUTURE PLAN</span><h3 style="margin-top:12px">Plus</h3><p>For regular creators and learners</p><div class="price">Coming soon</div><ul><li>More AI usage</li><li>Creator and seller tools</li><li>Expanded productivity features</li></ul><button class="btn primary" onclick="alert('Premium plan is not available yet.');">Coming soon</button></div>
+<div class="pricecard"><h3>Business</h3><p>For growing teams and sellers</p><div class="price">Custom</div><ul><li>Business workflows</li><li>Seller-focused tools</li><li>Future team features</li></ul><a class="btn secondary" href="mailto:hello@huvique.com" onclick="this.href='mailto:hello@huvique.com'">Contact us</a></div></div>
+<p class="smallnote" style="text-align:center">Plans and payments are not active yet. No subscription will be charged from this website at this stage.</p>
 </section>
-<section>
-<div class="panel" id="assistant">
-<h2 id="toolTitle">HUVIQUE AI Assistant</h2>
-<select id="language">
-<option value="English">English</option>
-<option value="Hindi">Hindi</option>
-</select>
-<textarea id="idea" rows="4" placeholder="Type your question or idea here..."></textarea>
-<button class="btn" onclick="generate()">Generate</button>
-<p id="result">Namaste! Choose an AI tool and enter your question.</p>
-</div>
-</section>
-<section id="about">
-<h2>About HUVIQUE</h2>
-<p style="text-align:center;color:#b8c1d6">One platform. Multiple possibilities. Building smarter digital experiences for everyone.</p>
-</section>
-<footer>© 2026 HUVIQUE. All rights reserved.<br>Smart Life. Smart Choice.</footer>
+<section class="wrap"><div class="cta"><div><h2 style="margin:0 0 8px">Have an idea? Let's build it.</h2><p>Start exploring AI, digital tools and smarter ways to work.</p></div><a class="btn" href="#ai">Try HUVIQUE AI</a></div></section>
+</main>
+<footer><div class="wrap foot"><div><div class="brand" style="font-size:17px"><span class="logo" style="width:29px;height:29px;border-radius:9px"><svg viewBox="0 0 32 32" fill="none"><path d="M7 7v18M25 7v18M7 16h18M16 7v18" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></span>HUVIQUE</div><p>Smart Life. Smart Choice.</p></div><div>© <span id="year"></span> HUVIQUE. All rights reserved.<br>Independent digital platform.</div></div></footer>
 <script>
-let currentTool="Chat AI";
-function openTool(name){
-currentTool=name;
-document.getElementById("toolTitle").textContent="HUVIQUE "+name;
-document.getElementById("assistant").scrollIntoView({behavior:"smooth"});
-document.getElementById("result").textContent="Welcome! Enter your request below.";
-}
-function generate(){
-let q=document.getElementById("idea").value.trim();
-let lang=document.getElementById("language").value;
-if(!q){document.getElementById("result").textContent="Please enter your question first.";return;}
-document.getElementById("result").textContent=
-lang==="Hindi"?"यह HUVIQUE "+currentTool+" का Demo है। वास्तविक AI कनेक्शन जोड़ने के बाद आपके सवाल का जवाब मिलेगा। अभी आपका सवाल: "+q:
-"This is the HUVIQUE "+currentTool+" demo. A real AI connection will be added later. Your question: "+q;
-}
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* REAL AI SETUP:
+   After creating the secure Cloudflare Worker, replace the empty string below
+   with its public URL, for example: https://huvi que-ai.<your-subdomain>.workers.dev
+   Do not put your Gemini API key in this file.
+*/
+const AI_ENDPOINT = "";
+
+const form=document.getElementById('chatForm');
+const input=document.getElementById('chatInput');
+const log=document.getElementById('chatlog');
+const notice=document.getElementById('connectionNotice');
+function addMessage(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;return el;}
+if(AI_ENDPOINT){notice.textContent='AI endpoint configured. Send a message to test the connection.';}
+form.addEventListener('submit',async(e)=>{
+ e.preventDefault();
+ const message=input.value.trim();if(!message)return;
+ addMessage(message,'me');input.value='';
+ if(!AI_ENDPOINT){addMessage('The chat screen is ready, but the secure AI server is not connected yet. We will connect Google Gemini through Cloudflare Worker in the next setup step.','bot');return;}
+ const waiting=addMessage('Thinking…','bot');
+ const button=form.querySelector('button');button.disabled=true;
+ try{
+  const response=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'AI request failed');
+  waiting.textContent=data.reply||data.text||'I could not create a response. Please try again.';
+ }catch(err){waiting.textContent='Connection problem: '+err.message+'. Please try again later.';}
+ finally{button.disabled=false;log.scrollTop=log.scrollHeight;}
+});
 </script>
 </body>
 </html>
